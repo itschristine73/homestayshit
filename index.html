@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DreamStay Homestays</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    
+    /* Top navigation bar */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  backdrop-filter: blur(15px);
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 999;
+  animation: slideDown .8s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-80px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.menu a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: white;
+  position: relative;
+  transition: .3s;
+}
+
+.menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #34d399;
+  transition: .3s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* Add space so content isn’t hidden under nav */
+header {
+  margin-top: 80px;
+}
+
+/* Side glowing panels */
+
+.side {
+  position: fixed;
+  top: 0;
+  width: 120px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.side.left {
+  left: 0;
+  background: linear-gradient(180deg,rgba(0,255,150,.15),transparent);
+  animation: glowLeft 6s infinite alternate;
+}
+
+.side.right {
+  right: 0;
+  background: linear-gradient(180deg,rgba(100,150,255,.15),transparent);
+  animation: glowRight 6s infinite alternate;
+}
+
+@keyframes glowLeft {
+  from { opacity: .2; }
+  to { opacity: .7; }
+}
+
+@keyframes glowRight {
+  from { opacity: .2; }
+  to { opacity: .7; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(270deg,#0f172a,#1e3a8a,#065f46,#0f172a);
+  background-size: 600% 600%;
+  animation: gradient 12s ease infinite;
+  color: white;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 42px;
+  font-weight: 700;
+  animation: fadeDown 1.2s ease;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.room {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 15px;
+  transition: 0.4s;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.room:hover {
+  transform: rotateY(6deg) scale(1.05);
+}
+
+.room img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.room h3 { margin: 10px 0; }
+
+.price {
+  font-weight: 600;
+  font-size: 18px;
+  color: #a7f3d0;
+}
+
+button {
+  background: linear-gradient(45deg,#10b981,#22c55e);
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.booking-panel {
+  margin-top: 40px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 20px;
+  animation: slideUp 1s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin: 8px 0;
+}
+
+.summary {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0,255,150,0.2);
+  font-weight: 600;
+  text-align: center;
+}
+
+.success {
+  display: none;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(0,255,120,0.25);
+  text-align: center;
+  font-size: 18px;
+}
+
+canvas {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.title {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.title span {
+  display: inline-block;
+  animation: wave 1.8s ease-in-out infinite;
+  background: linear-gradient(90deg,#34d399,#60a5fa,#a78bfa,#34d399);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(255,255,255,0.25);
+}
+
+.title span:nth-child(1){animation-delay:0s}
+.title span:nth-child(2){animation-delay:.05s}
+.title span:nth-child(3){animation-delay:.1s}
+.title span:nth-child(4){animation-delay:.15s}
+.title span:nth-child(5){animation-delay:.2s}
+.title span:nth-child(6){animation-delay:.25s}
+.title span:nth-child(7){animation-delay:.3s}
+.title span:nth-child(8){animation-delay:.35s}
+.title span:nth-child(9){animation-delay:.4s}
+.title span:nth-child(10){animation-delay:.45s}
+.title span:nth-child(11){animation-delay:.5s}
+.title span:nth-child(12){animation-delay:.55s}
+.title span:nth-child(13){animation-delay:.6s}
+.title span:nth-child(14){animation-delay:.65s}
+.title span:nth-child(15){animation-delay:.7s}
+.title span:nth-child(16){animation-delay:.75s}
+
+@keyframes wave {
+  0% { transform: translateY(0); background-position: 0% }
+  50% { transform: translateY(-12px); background-position: 100% }
+  100% { transform: translateY(0); background-position: 0% }
+}
+
+#sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 200px;
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg,#10b981,#22c55e);
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: all .3s ease;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,255,150,0.4);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+/* Ripple effect */
+button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+button.ripple::after {
+  animation: ripple .6s linear;
+}
+
+@keyframes ripple {
+  from { width: 0; height: 0; opacity: 1; }
+  to { width: 400px; height: 400px; opacity: 0; }
+}
+
+.input-group {
+  position: relative;
+  margin: 18px 0;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.input-group label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 14px;
+  opacity: .7;
+  pointer-events: none;
+  transition: .3s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  box-shadow: 0 0 15px rgba(0,255,150,0.5);
+  transform: scale(1.02);
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  font-size: 12px;
+  opacity: 1;
+  color: #a7f3d0;
+}
+
+/* Menu button */
+
+.menu-btn {
+  font-size: 26px;
+  cursor: pointer;
+  margin-right: 20px;
+  transition: .3s;
+}
+
+.menu-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Slide menu */
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 250px;
+  height: 100vh;
+  backdrop-filter: blur(20px);
+  background: rgba(0,0,0,.5);
+  padding-top: 80px;
+  transition: .5s;
+  z-index: 1000;
+}
+
+.side-menu a {
+  display: block;
+  padding: 18px 30px;
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.side-menu a:hover {
+  background: rgba(255,255,255,.1);
+  transform: translateX(10px);
+}
+
+.side-menu.open {
+  left: 0;
+}
+
+/* Hero banner */
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  animation: fadeHero 1.5s ease;
+}
+
+.hero h1 {
+  font-size: 52px;
+  margin: 0;
+  background: linear-gradient(90deg,#34d399,#60a5fa);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  opacity: .8;
+  font-size: 18px;
+}
+
+@keyframes fadeHero {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle parallax background */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%,rgba(255,255,255,.08),transparent 40%),
+              radial-gradient(circle at 80% 70%,rgba(0,255,150,.08),transparent 40%);
+  animation: floatBg 12s linear infinite;
+  z-index: -2;
+}
+
+@keyframes floatBg {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <nav class="topbar">
+        <div class="side left"></div>
+<div class="side right"></div>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="side-menu" id="sideMenu">
+  <a href="#">🏡 Home</a>
+  <a href="#">🛏 Rooms</a>
+  <a href="#">📷 Gallery</a>
+  <a href="#">📅 Bookings</a>
+  <a href="#">☎ Contact</a>
+</div>
+
+  <div class="logo">DreamStay</div>
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#">Rooms</a>
+    <a href="#">Gallery</a>
+    <a href="#">Bookings</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<header class="title">
+    <section class="hero">
+  <h1>Escape. Relax. Dream.</h1>
+  <p>Your perfect homestay experience awaits</p>
+</section>
+
+  <span>D</span><span>r</span><span>e</span><span>a</span><span>m</span><span>S</span><span>t</span><span>a</span><span>y</span>
+  &nbsp;
+  <span>H</span><span>o</span><span>m</span><span>e</span><span>s</span><span>t</span><span>a</span><span>y</span>
+</header>
+
+<canvas id="sparkles"></canvas>
+
+
+
+<div class="container">
+
+<div class="rooms" id="rooms"></div>
+
+<div class="booking-panel">
+<h2>Book Your Stay</h2>
+
+<div class="input-group">
+  <input id="selectedRoom" placeholder=" " readonly>
+  <label>Selected Room</label>
+</div>
+
+<div class="input-group">
+  <input type="date" id="checkin" placeholder=" ">
+  <label>Check-in</label>
+</div>
+
+<div class="input-group">
+  <input type="date" id="checkout" placeholder=" ">
+  <label>Check-out</label>
+</div>
+
+<div class="input-group">
+  <select id="guests">
+    <option>1 Guest</option>
+    <option>2 Guests</option>
+    <option>3 Guests</option>
+    <option>4 Guests</option>
+  </select>
+  <label>Guests</label>
+</div>
+
+
+<div class="summary" id="summary">Total: $0</div>
+
+<button onclick="bookNow()">Confirm Booking</button>
+
+<div class="success" id="successMsg">
+🎉 Booking confirmed! Enjoy your stay!
+</div>
+</div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const rooms = [
+{name:"Ocean View Room",price:90,img:"https://picsum.photos/400?1"},
+{name:"Forest Cabin",price:120,img:"https://picsum.photos/400?2"},
+{name:"Luxury Suite",price:180,img:"https://picsum.photos/400?3"}
+];
+
+let selectedPrice = 0;
+
+function renderRooms(){
+const c=document.getElementById("rooms");
+rooms.forEach(r=>{
+const d=document.createElement("div");
+d.className="room";
+d.innerHTML=`
+<img src="${r.img}">
+<h3>${r.name}</h3>
+<p class="price">$${r.price}/night</p>
+<button onclick="selectRoom('${r.name}',${r.price})">Select</button>
+`;
+c.appendChild(d);
+});
+}
+
+function selectRoom(name,price){
+document.getElementById("selectedRoom").value=name;
+selectedPrice=price;
+calc();
+}
+
+function calc(){
+const a=new Date(checkin.value);
+const b=new Date(checkout.value);
+if(b<=a)return;
+const nights=(b-a)/86400000;
+animateTotal(nights*selectedPrice);
+}
+
+function animateTotal(target){
+let n=0;
+const step=target/30;
+const el=document.getElementById("summary");
+const i=setInterval(()=>{
+n+=step;
+if(n>=target){n=target;clearInterval(i);}
+el.innerText="Total: $"+Math.floor(n);
+},20);
+}
+
+function bookNow(){
+if(!selectedRoom.value)return alert("Select a room!");
+document.getElementById("successMsg").style.display="block";
+confettiBurst();
+}
+
+checkin.onchange=calc;
+checkout.onchange=calc;
+
+renderRooms();
+
+/* Confetti */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function confettiBurst(){
+let pieces=[];
+for(let i=0;i<150;i++){
+pieces.push({
+x:innerWidth/2,
+y:innerHeight/2,
+vx:(Math.random()-0.5)*8,
+vy:(Math.random()-0.5)*8,
+g:0.15,
+s:Math.random()*6+4
+});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+pieces.forEach(p=>{
+p.vy+=p.g;
+p.x+=p.vx;
+p.y+=p.vy;
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+ctx.fillRect(p.x,p.y,p.s,p.s);
+});
+pieces=pieces.filter(p=>p.y<innerHeight);
+if(pieces.length)requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+<script>
+const canvasSpark = document.getElementById("sparkles");
+const ctxSpark = canvasSpark.getContext("2d");
+
+function resizeSpark() {
+  canvasSpark.width = window.innerWidth;
+  canvasSpark.height = 200;
+}
+resizeSpark();
+window.addEventListener("resize", resizeSpark);
+
+let stars = [];
+for (let i = 0; i < 80; i++) {
+  stars.push({
+    x: Math.random() * canvasSpark.width,
+    y: Math.random() * canvasSpark.height,
+    r: Math.random() * 2 + 1,
+    v: Math.random() * 0.3 + 0.1
+  });
+}
+
+function drawSpark() {
+  ctxSpark.clearRect(0, 0, canvasSpark.width, canvasSpark.height);
+
+  stars.forEach(s => {
+    ctxSpark.beginPath();
+    ctxSpark.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctxSpark.fillStyle = "rgba(255,255,255,0.9)";
+    ctxSpark.fill();
+
+    s.y -= s.v;
+    if (s.y < 0) {
+      s.y = canvasSpark.height;
+      s.x = Math.random() * canvasSpark.width;
+    }
+  });
+
+  requestAnimationFrame(drawSpark);
+}
+
+drawSpark();
+</script>
+
+<script>
+document.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", e => {
+    const rect = btn.getBoundingClientRect();
+    btn.style.setProperty("--x", e.clientX - rect.left);
+    btn.style.setProperty("--y", e.clientY - rect.top);
+
+    btn.classList.remove("ripple");
+    void btn.offsetWidth;
+    btn.classList.add("ripple");
+  });
+});
+</script>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sideMenu").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
